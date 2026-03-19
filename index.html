@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Importance of Children's Play - IELTS VĂN THẮNG</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; display: flex; height: 100vh; overflow: hidden; background-color: #f4f7f6; }
+        
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 80px;
+            color: rgba(0, 0, 0, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container { display: flex; width: 100%; height: 100vh; position: relative; z-index: 1; }
+        
+        .reading-section { width: 50%; padding: 40px; overflow-y: auto; background: rgba(255, 255, 255, 0.85); border-right: 2px solid #ddd; position: relative; }
+        
+        .quiz-section { width: 50%; display: flex; flex-direction: column; background: rgba(250, 250, 250, 0.85); position: relative; }
+        .quiz-scroll-area { flex: 1; overflow-y: auto; padding: 20px 40px 40px 40px; }
+        
+        .quiz-header {
+            position: sticky;
+            top: 0;
+            background: #1877f2;
+            color: white;
+            padding: 15px;
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 16px;
+        }
+        .quiz-header a { color: #fff; text-decoration: underline; font-weight: bold; }
+
+        .fb-link { text-align: center; display: block; margin-bottom: 10px; color: #1877f2; text-decoration: none; font-weight: bold; font-size: 14px; }
+        
+        h1 { color: #2c3e50; text-align: center; margin-top: 0; }
+        .legend { display: flex; gap: 15px; margin-bottom: 25px; font-weight: bold; justify-content: center; flex-wrap: wrap; position: sticky; top: 0; background: white; padding: 10px; z-index: 5; border-bottom: 1px solid #eee; }
+        
+        .b1 { background-color: #f1c40f; color: black; padding: 2px 8px; border-radius: 4px; }
+        .b2 { background-color: #2ecc71; color: white; padding: 2px 8px; border-radius: 4px; }
+        .c1 { background-color: #e91e63; color: white; padding: 2px 8px; border-radius: 4px; }
+        .c2 { background-color: #8e44ad; color: white; padding: 2px 8px; border-radius: 4px; }
+
+        .vocab { position: relative; display: inline; cursor: pointer; border-radius: 3px; padding: 0 2px; font-weight: 500; }
+        .vocab .tooltip { visibility: hidden; width: 280px; background-color: #2d3436; color: #fff; text-align: left; border-radius: 6px; padding: 12px; position: absolute; z-index: 100; bottom: 130%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; font-size: 13px; line-height: 1.5; pointer-events: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-weight: normal; }
+        .vocab:hover .tooltip { visibility: visible; opacity: 1; }
+
+        .article-content { line-height: 1.9; font-size: 17px; color: #333; text-align: justify; }
+
+        .question-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 5px solid #1877f2; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; background: #fff; cursor: pointer; text-align: left; border-radius: 5px; font-size: 15px; transition: 0.2s; }
+        .option-btn:hover { background: #f0f4f8; border-color: #1877f2; }
+        .explanation { margin-top: 10px; padding: 12px; border-radius: 5px; display: none; font-size: 14px; line-height: 1.6; }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .wrong { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .vocab-table { width: 100%; border-collapse: collapse; margin-top: 30px; font-size: 14px; background: white; }
+        .vocab-table th, .vocab-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .vocab-table th { background-color: #2c3e50; color: white; position: sticky; top: 0; z-index: 2; }
+        .clickable-row { cursor: pointer; transition: 0.2s; }
+        .clickable-row:hover { background-color: #f0f7ff; }
+        .synonym-tag { color: #e67e22; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="watermark">IELTS VĂN THẮNG</div>
+
+<div class="container">
+    <div class="reading-section">
+        <a href="https://www.facebook.com/nvtielts/" class="fb-link" target="_blank">https://www.facebook.com/nvtielts/</a>
+        <h1>THE IMPORTANCE OF CHILDREN’S PLAY</h1>
+        
+        <div class="legend">
+            <span class="b1">Vàng (B1)</span>
+            <span class="b2">Xanh (B2)</span>
+            <span class="c1">Hồng (C1)</span>
+            <span class="c2">Tím (C2)</span>
+        </div>
+
+        <div class="article-content">
+            <p>
+                <span class="vocab b2" onclick="speak('Brick by brick')">Brick by brick<span class="tooltip"><b>Brick by brick</b> (idiom)<br>UK: /brɪk baɪ brɪk/ | US: /brɪk baɪ brɪk/ <br>EN: Gradually, in a step-by-step manner.<br>VN: Từng bước một, dần dần.</span></span>, six-year-old Alice is building a 
+                <span class="vocab b1" onclick="speak('Magical kingdom')">magical kingdom<span class="tooltip"><b>Magical kingdom</b> (n phr)<br>UK: /ˈmædʒ.ɪ.kəl ˈkɪŋ.dəm/<br>EN: An imaginary world filled with magic.<br>VN: Vương quốc kỳ diệu.</span></span>. 
+                <span class="vocab b2" onclick="speak('Imagining')">Imagining<span class="tooltip"><b>Imagine</b> (v)<br>UK: /ɪˈmædʒ.ɪn/ | US: /ɪˈmædʒ.ɪn/<br>EN: To form a mental image of something.<br>VN: Tưởng tượng.</span></span> 
+                <span class="vocab b1" onclick="speak('Fairy-tale')">fairy-tale<span class="tooltip"><b>Fairy-tale</b> (n/adj)<br>UK: /ˈfeə.ri.teɪl/ | US: /ˈfer.i.teɪl/<br>EN: A children's story about magical and imaginary beings.<br>VN: Truyện cổ tích.</span></span> 
+                <span class="vocab c2" onclick="speak('turrets')">turrets<span class="tooltip"><b>Turret</b> (n)<br>UK: /ˈtʌr.ət/ | US: /ˈtɝː.ət/<br>EN: Small towers on top of a larger tower or wall (castle).<br>VN: Tháp canh nhỏ.</span></span> and 
+                <span class="vocab c2" onclick="speak('fire-breathing')">fire-breathing<span class="tooltip"><b>Fire-breathing</b> (adj)<br>UK: /ˈfaɪəˌbriː.ðɪŋ/<br>EN: Able to produce fire from the mouth (dragons).<br>VN: Phun ra lửa.</span></span> dragons, 
+                <span class="vocab c1" onclick="speak('wicked')">wicked<span class="tooltip"><b>Wicked</b> (adj)<br>UK: /ˈwɪk.ɪd/ | US: /ˈwɪk.ɪd/<br>EN: Evil or morally wrong.<br>VN: Độc ác.</span></span> 
+                <span class="vocab b1" onclick="speak('witches')">witches<span class="tooltip"><b>Witch</b> (n)<br>UK: /wɪtʃ/ | US: /wɪtʃ/<br>EN: A woman thought to have magic powers.<br>VN: Phù thủy.</span></span> and 
+                <span class="vocab c2" onclick="speak('gallant')">gallant<span class="tooltip"><b>Gallant</b> (adj)<br>UK: /ˈɡæl.ənt/ | US: /ˈɡæl.ənt/<br>EN: Brave; heroic.<br>VN: Dũng cảm, hào hiệp.</span></span> heroes, she’s creating an 
+                <span class="vocab c1" onclick="speak('enchanting')">enchanting<span class="tooltip"><b>Enchanting</b> (adj)<br>UK: /ɪnˈtʃɑːn.tɪŋ/ | US: /ɪnˈtʃæn.tɪŋ/<br>EN: Delightfully charming or attractive.<br>VN: Mê hoặc, quyến rũ.</span></span> world. 
+                Although she isn’t aware of it, this 
+                <span class="vocab b2" onclick="speak('fantasy')">fantasy<span class="tooltip"><b>Fantasy</b> (n)<br>UK: /ˈfæn.tə.si/ | US: /ˈfæn.tə.si/<br>EN: The faculty or activity of imagining impossible things.<br>VN: Sự tưởng tượng, ảo tưởng.</span></span> 
+                is helping her take her first steps towards her 
+                <span class="vocab b2" onclick="speak('capacity')">capacity<span class="tooltip"><b>Capacity</b> (n)<br>UK: /kəˈpæs.ə.ti/ | US: /kəˈpæs.ə.t̬i/<br>EN: The ability or power to do something.<br>VN: Năng lực, khả năng.</span></span> 
+                for creativity and so it will have important 
+                <span class="vocab c2" onclick="speak('repercussions')">repercussions<span class="tooltip"><b>Repercussion</b> (n)<br>UK: /ˌriː.pəˈkʌʃ.ən/ | US: /ˌriː.pɚˈkʌʃ.ən/<br>EN: Unintended consequences occurring later.<br>VN: Hệ lụy.</span></span> 
+                in her adult life.
+            </p>
+
+            <p>
+                Minutes later, Alice has 
+                <span class="vocab b2" onclick="speak('abandoned')">abandoned<span class="tooltip"><b>Abandon</b> (v)<br>UK: /əˈbæn.dən/ | US: /əˈbæn.dən/<br>EN: To leave forever.<br>VN: Từ bỏ.</span></span> 
+                the kingdom in favour of playing schools with her younger brother. When she <span class="vocab c1" onclick="speak('bosses him around')">bosses him around<span class="tooltip"><b>Boss someone around</b> (phr v)<br>UK: /bɒs/ | US: /bɑːs/<br>EN: To tell someone what to do in an assertive way.<br>VN: Ra lệnh, sai bảo ai đó.</span></span> as his ‘teacher’, she’s practising how to 
+                <span class="vocab c1" onclick="speak('regulate')">regulate<span class="tooltip"><b>Regulate</b> (v)<br>UK: /ˈreɡ.jə.leɪt/ | US: /ˈreɡ.jə.leɪt/<br>EN: To control something by rules.<br>VN: Điều chỉnh.</span></span> 
+                her emotions through 
+                <span class="vocab c2" onclick="speak('pretence')">pretence<span class="tooltip"><b>Pretence</b> (n)<br>UK: /prɪˈtens/ | US: /ˈpriː.tens/<br>EN: An attempt to make something appear true.<br>VN: Sự giả vờ.</span></span>. 
+                Later on, when they tire of this and 
+                <span class="vocab b2" onclick="speak('settle down')">settle down<span class="tooltip"><b>Settle down</b> (phr v)<br>UK: /ˈset.əl daʊn/<br>EN: To become calm or focus on an activity.<br>VN: Ổn định, bắt đầu tập trung.</span></span> 
+                with a board game, she’s learning about the need to follow rules and <span class="vocab b1" onclick="speak('take turns')">take turns<span class="tooltip"><b>Take turns</b> (phr v)<br>UK: /teɪk tɜːnz/<br>EN: If people take turns to do something, one person does it, then another, and so on.<br>VN: Luân phiên, thay phiên nhau.</span></span> with a partner.
+            </p>
+
+            <p>
+                ‘Play in all its rich variety is one of the highest achievements of the human species,’ says Dr David Whitebread from the <span class="vocab c1" onclick="speak('Faculty')">Faculty<span class="tooltip"><b>Faculty</b> (n)<br>UK: /ˈfæk.əl.ti/ | US: /ˈfæk.əl.t̬i/<br>EN: A group of university departments concerned with a major division of knowledge.<br>VN: Khoa (trong trường đại học).</span></span> of Education at the University of Cambridge, UK. ‘It 
+                <span class="vocab c2" onclick="speak('underpins')">underpins<span class="tooltip"><b>Underpin</b> (v)<br>UK: /ˌʌn.dəˈpɪn/ | US: /ˌʌn.dɚˈpɪn/<br>EN: To give support, strength, or a basic structure to something.<br>VN: Làm nền móng, củng cố.</span></span> how we develop as 
+                <span class="vocab b2" onclick="speak('intellectual')">intellectual<span class="tooltip"><b>Intellectual</b> (adj)<br>UK: /ˌɪn.təlˈek.tʃu.əl/<br>EN: Relating to the ability to think and understand.<br>VN: Thuộc trí tuệ.</span></span>, 
+                problem-solving adults and is 
+                <span class="vocab b2" onclick="speak('crucial')">crucial<span class="tooltip"><b>Crucial</b> (adj)<br>UK: /ˈkruː.ʃəl/ | US: /ˈkruː.ʃəl/<br>EN: Extremely important.<br>VN: Cốt yếu.</span></span> 
+                to our success as a <span class="vocab c2" onclick="speak('adaptable species')">adaptable species<span class="tooltip"><b>Adaptable species</b> (n phr)<br>EN: A group of living organisms that can easily adjust to new conditions.<br>VN: Loài có khả năng thích nghi cao.</span></span>.’
+            </p>
+
+            <p>
+                <span class="vocab b2" onclick="speak('Recognising')">Recognising<span class="tooltip"><b>Recognise</b> (v)<br>UK: /ˈrek.əɡ.naɪz/ | US: /ˈrek.əɡ.naɪz/<br>EN: To accept that something is true, important, or legal.<br>VN: Công nhận, thừa nhận.</span></span> the importance of play is not new: over two 
+                <span class="vocab c2" onclick="speak('millennia')">millennia<span class="tooltip"><b>Millennia</b> (n, plural)<br>UK: /mɪˈlen.i.ə/<br>EN: A period of a thousand years.<br>VN: Thiên niên kỷ.</span></span> 
+                ago, the Greek <span class="vocab c1" onclick="speak('philosopher')">philosopher<span class="tooltip"><b>Philosopher</b> (n)<br>UK: /fɪˈlɒs.ə.fər/ | US: /fɪˈlɑː.sə.fɚ/<br>EN: A person who studies or writes about philosophy.<br>VN: Nhà triết học.</span></span> Plato <span class="vocab c2" onclick="speak('extolled')">extolled<span class="tooltip"><b>Extol</b> (v)<br>UK: /ɪkˈstəʊl/ | US: /ɪkˈstoʊl/<br>EN: To praise enthusiastically.<br>VN: Tán dương, ca tụng.</span></span> its <span class="vocab c2" onclick="speak('virtues')">virtues<span class="tooltip"><b>Virtue</b> (n)<br>UK: /ˈvɜː.tʃuː/ | US: /ˈvɝː.tʃuː/<br>EN: A good or useful quality of a thing.<br>VN: Ưu điểm, đức tính tốt.</span></span> as a means of developing skills for adult life, and ideas about play-based learning have been developing since the 19th century.
+            </p>
+
+            <p>
+                But we live in changing times, and Whitebread is 
+                <span class="vocab c1" onclick="speak('mindful')">mindful<span class="tooltip"><b>Mindful</b> (adj)<br>UK: /ˈmaɪnd.fəl/<br>EN: Conscious or aware of something.<br>VN: Lưu tâm.</span></span> 
+                of a worldwide 
+                <span class="vocab b2" onclick="speak('decline')">decline<span class="tooltip"><b>Decline</b> (n)<br>UK: /dɪˈklaɪn/ | US: /dɪˈklaɪn/<br>EN: A gradual decrease in quality/quantity.<br>VN: Sự sụt giảm.</span></span> 
+                in play, pointing out that over half the people in the world now live in cities. ‘The opportunities for free play, which I experienced almost every day of my childhood, are becoming increasingly 
+                <span class="vocab c1" onclick="speak('scarce')">scarce<span class="tooltip"><b>Scarce</b> (adj)<br>UK: /skeəs/ | US: /skers/<br>EN: Rare; not easy to find.<br>VN: Khan hiếm.</span></span>,’ he says. Outdoor play is <span class="vocab c2" onclick="speak('curtailed')">curtailed<span class="tooltip"><b>Curtail</b> (v)<br>UK: /kəˈteɪl/ | US: /kɚˈteɪl/<br>EN: To stop something before it is finished, or to reduce or limit something.<br>VN: Bị cắt giảm, hạn chế.</span></span> by 
+                <span class="vocab b2" onclick="speak('perceptions')">perceptions<span class="tooltip"><b>Perception</b> (n)<br>UK: /pəˈsep.ʃən/<br>EN: A belief or opinion held by many.<br>VN: Nhận thức.</span></span> 
+                of risk to do with traffic, as well as parents’ increased wish to protect their children from being the 
+                <span class="vocab b2" onclick="speak('victims')">victims<span class="tooltip"><b>Victim</b> (n)<br>UK: /ˈvɪk.tɪm/ | US: /ˈvɪk.t̬əm/<br>EN: A person harmed or killed as a result of crime/accident.<br>VN: Nạn nhân.</span></span> 
+                of crime, and by the 
+                <span class="vocab b2" onclick="speak('emphasis')">emphasis<span class="tooltip"><b>Emphasis</b> (n)<br>UK: /ˈem.fə.sɪs/<br>EN: Special importance given to something.<br>VN: Sự nhấn mạnh.</span></span> 
+                on ‘earlier is better’ which is leading to greater <span class="vocab b2" onclick="speak('competition')">competition<span class="tooltip"><b>Competition</b> (n)<br>UK: /ˌkɒm.pəˈtɪʃ.ən/ | US: /ˌkɑːm.pəˈtɪʃ.ən/<br>EN: The activity or condition of competing.<br>VN: Sự cạnh tranh.</span></span> in academic learning and schools.
+            </p>
+
+            <p>
+                International 
+                <span class="vocab b2" onclick="speak('bodies')">bodies<span class="tooltip"><b>Body</b> (n - organization)<br>UK: /ˈɒd.iz/<br>EN: Organized groups of people with a specific purpose.<br>VN: Cơ quan, tổ chức.</span></span> 
+                like the United Nations and the European Union have begun to develop 
+                <span class="vocab b2" onclick="speak('policies')">policies<span class="tooltip"><b>Policy</b> (n)<br>UK: /ˈpɒl.ə.si/ | US: /ˈpɑː.lə.si/<br>EN: A set of ideas or plans for action.<br>VN: Chính sách.</span></span> 
+                concerned with children’s right to play, and to consider 
+                <span class="vocab c1" onclick="speak('implications')">implications<span class="tooltip"><b>Implication</b> (n)<br>UK: /ˌmɪm.plɪˈkeɪ.ʃən/<br>EN: Possible future effects or results.<br>VN: Hệ quả.</span></span> 
+                for leisure facilities and educational programmes. But what they often lack is the evidence to base policies on.
+            </p>
+
+            <p>
+                ‘The type of play we are interested in is <span class="vocab c2" onclick="speak('child-initiated')">child-initiated<span class="tooltip"><b>Child-initiated</b> (adj)<br>EN: Started or led by the child rather than an adult.<br>VN: Do trẻ tự khởi xướng.</span></span>, 
+                <span class="vocab c1" onclick="speak('spontaneous')">spontaneous<span class="tooltip"><b>Spontaneous</b> (adj)<br>UK: /spɒnˈteɪ.ni.əs/ | US: /spɑːnˈteɪ.ni.əs/<br>EN: Happening naturally, without being planned.<br>VN: Tự phát.</span></span> 
+                and unpredictable – but, as soon as you ask a five-year-old “to play”, then you as the researcher have intervened,’ explains Dr Sara Baker. 
+                ‘And we want to know what the long-term 
+                <span class="vocab b2" onclick="speak('impact')">impact<span class="tooltip"><b>Impact</b> (n)<br>UK: /ˈmækt/ | US: /ˈmækt/<br>EN: A powerful effect that something has on a situation or person.<br>VN: Tác động, ảnh hưởng.</span></span> 
+                of play is. It’s a real challenge.’
+            </p>
+
+            <p>
+                Dr Jenny Gibson agrees, pointing out that although some of the steps in the <span class="vocab b2" onclick="speak('puzzle')">puzzle<span class="tooltip"><b>Puzzle</b> (n)<br>UK: /ˈpʌz.əl/ | US: /ˈpʌz.əl/<br>EN: A situation that is difficult to understand or solve.<br>VN: Câu đố, vấn đề nan giải.</span></span> of how and why play is important have been looked at, there is very little data on the impact it has on the child’s later life. 
+                Now, thanks to the university’s new Centre for Research on Play in Education, Development and Learning (PEDAL), Whitebread, Baker, Gibson and a team of researchers hope to provide evidence on the role played by play in how a child develops. 
+                ‘A strong possibility is that play supports the early development of children’s self control,’ explains Baker. ‘This is our ability to develop awareness of our own thinking processes – it influences how effectively we go about <span class="vocab c2" onclick="speak('undertaking')">undertaking<span class="tooltip"><b>Undertake</b> (v)<br>UK: /ˌʌn.dəˈteɪk/ | US: /ˌʌn.dɚˈteɪk/<br>EN: To do or begin to do something, especially something that will take a long time or be difficult.<br>VN: Thực hiện, đảm nhận.</span></span> challenging activities.’ 
+                In a study carried out by Baker with <span class="vocab c2" onclick="speak('toddlers')">toddlers<span class="tooltip"><b>Toddler</b> (n)<br>UK: /ˈtɒd.lər/ | US: /ˈtɑːd.lɚ/<br>EN: A young child who is just beginning to walk.<br>VN: Trẻ chập chững biết đi.</span></span> and young pre-schoolers, she found that children with greater self-control solved problems more quickly when exploring an unfamiliar <span class="vocab b2" onclick="speak('set-up')">set-up<span class="tooltip"><b>Set-up</b> (n)<br>UK: /ˈset.ʌp/ | US: /ˈset.ʌp/<br>EN: The way in which something is organized or arranged.<br>VN: Cách bố trí, thiết lập.</span></span> requiring <span class="vocab c1" onclick="speak('scientific reasoning')">scientific reasoning<span class="tooltip"><b>Scientific reasoning</b> (n phr)<br>EN: The process of thinking through problems using logical and empirical methods.<br>VN: Tư duy/lập luận khoa học.</span></span>. 
+                ‘This sort of evidence makes us think that giving children the chance to play will make them more successful problem solvers in the long run.’
+            </p>
+
+            <p>
+                If playful experiences do 
+                <span class="vocab c1" onclick="speak('facilitate')">facilitate<span class="tooltip"><b>Facilitate</b> (v)<br>UK: /fəˈsɪl.ɪ.teɪt/<br>EN: To make something possible or easier.<br>VN: Tạo điều kiện.</span></span> 
+                this aspect of development, say the researchers, it could be extremely significant for educational practices, because the ability to self regulate has been shown to be a key 
+                <span class="vocab b2" onclick="speak('predictor')">predictor<span class="tooltip"><b>Predictor</b> (n)<br>UK: /prɪˈdɪk.tər/<br>EN: Something that indicates the future.<br>VN: Chỉ số dự báo.</span></span> 
+                of <span class="vocab c1" onclick="speak('academic performance')">academic performance<span class="tooltip"><b>Academic performance</b> (n phr)<br>EN: The extent to which a student has achieved their educational goals.<br>VN: Kết quả học tập.</span></span>.
+            </p>
+
+            <p>
+                Gibson adds: ‘Playful behaviour is also an important <span class="vocab c1" onclick="speak('indicator')">indicator<span class="tooltip"><b>Indicator</b> (n)<br>UK: /ˈɪn.dɪ.keɪ.tər/ | US: /ˈɪn.də.keɪ.t̬ɚ/<br>EN: A sign that shows the condition or existence of something.<br>VN: Chỉ số, dấu hiệu.</span></span> of healthy social and emotional development. In my previous research, I <span class="vocab b2" onclick="speak('investigated')">investigated<span class="tooltip"><b>Investigate</b> (v)<br>UK: /ɪnˈves.tɪ.ɡeɪt/ | US: /ɪnˈves.tə.ɡeɪt/<br>EN: To carry out a systematic or formal inquiry to discover facts.<br>VN: Điều tra, nghiên cứu.</span></span> how <span class="vocab b2" onclick="speak('observing')">observing<span class="tooltip"><b>Observe</b> (v)<br>UK: /əbˈzɜːv/ | US: /əbˈzɝːv/<br>EN: To watch carefully in order to learn about something.<br>VN: Quan sát, theo dõi.</span></span> children at play can give us important 
+                <span class="vocab b1" onclick="speak('clues')">clues<span class="tooltip"><b>Clue</b> (n)<br>UK: /kluː/<br>EN: A piece of evidence or information.<br>VN: Manh mối.</span></span> 
+                about their <span class="vocab b2" onclick="speak('well-being')">well-being<span class="tooltip"><b>Well-being</b> (n)<br>UK: /ˌwelˈbiː.ɪŋ/ | US: /ˌwelˈbiː.ɪŋ/<br>EN: The state of being comfortable, healthy, or happy.<br>VN: Sự khỏe mạnh và hạnh phúc.</span></span> and can even be useful in the 
+                <span class="vocab c1" onclick="speak('diagnosis')">diagnosis<span class="tooltip"><b>Diagnosis</b> (n)<br>UK: /ˌdaɪ.əɡˈnəʊ.sɪs/<br>EN: Identification of an illness.<br>VN: Sự chẩn đoán.</span></span> 
+                of <span class="vocab b2" onclick="speak('neurodevelopmental')">neurodevelopmental<span class="tooltip"><b>Neurodevelopmental</b> (adj)<br>UK: /ˌnjʊə.rəʊ.dɪˌvel.əpˈmen.təl/<br>EN: Relating to the development of the nervous system.<br>VN: Thuộc về phát triển thần kinh.</span></span> 
+                <span class="vocab b2" onclick="speak('disorders')">disorders<span class="tooltip"><b>Disorder</b> (n)<br>UK: /dɪˈsɔː.dər/<br>EN: An illness of the mind or body.<br>VN: Sự rối loạn.</span></span> 
+                like 
+                <span class="vocab c1" onclick="speak('autism')">autism<span class="tooltip"><b>Autism</b> (n)<br>UK: /ˈɔː.tɪ.zəm/<br>EN: A developmental condition affecting communication.<br>VN: Chứng tự kỷ.</span></span>.
+            </p>
+
+            <p>
+                Whitebread’s recent research has involved developing a play-based approach to supporting children’s writing. 
+                ‘Many primary school children find writing difficult, but we showed in a 
+                <span class="vocab b2" onclick="speak('previous')">previous<span class="tooltip"><b>Previous</b> (adj)<br>UK: /ˈpriː.vi.əs/<br>EN: Existing or occurring before in time or order.<br>VN: Trước đó.</span></span> 
+                study that a playful 
+                <span class="vocab c2" onclick="speak('stimulus')">stimulus<span class="tooltip"><b>Stimulus</b> (n)<br>UK: /ˈstɪm.jə.ləs/<br>EN: Something that causes growth or activity.<br>VN: Sự kích thích.</span></span> 
+                was far more effective than an instructional one.’ Children wrote longer and better-structured stories when they first played with 
+                <span class="vocab b1" onclick="speak('dolls')">dolls<span class="tooltip"><b>Doll</b> (n)<br>UK: /dɒl/ | US: /dɑːl/<br>EN: A small model of a human used as a toy.<br>VN: Búp bê.</span></span> 
+                <span class="vocab b2" onclick="speak('representing')">representing<span class="tooltip"><b>Represent</b> (v)<br>UK: /ˌrep.rɪˈzent/<br>EN: To be a symbol or embody something.<br>VN: Đại diện cho.</span></span> 
+                <span class="vocab b1" onclick="speak('characters')">characters<span class="tooltip"><b>Character</b> (n)<br>UK: /ˈkær.ək.tər/ | US: /ˈker.ək.tɚ/<br>EN: A person in a story, movie, or play.<br>VN: Nhân vật.</span></span> in the story. In the latest study, children first created their story with Lego *, with similar results. 
+                ‘Many teachers commented that they had always 
+                <span class="vocab b2" onclick="speak('previously')">previously<span class="tooltip"><b>Previously</b> (adv)<br>UK: /ˈpriː.vi.əs.li/<br>EN: Before now or before a particular time.<br>VN: Trước đây.</span></span> 
+                had children saying they didn’t know what to write about. With the Lego building, however, not a single child said this through the <span class="vocab b2" onclick="speak('whole')">whole<span class="tooltip"><b>Whole</b> (adj)<br>UK: /həʊl/ | US: /hoʊl/<br>EN: Full; entire.<br>VN: Toàn bộ.</span></span> year of the project.’
+            </p>
+
+            <p>
+                Whitebread, who directs PEDAL, trained as a primary school teacher in the early 1970s, when, as he describes, ‘the teaching of young children was largely a quiet <span class="vocab c2" onclick="speak('backwater')">backwater<span class="tooltip"><b>Backwater</b> (n)<br>UK: /ˈbæk.wɔː.tər/ | US: /ˈbæk.wɑː.t̬ɚ/<br>EN: A part of a river where the water does not flow, or a place or condition in which no development or progress is occurring.<br>VN: Sự đình trệ, nơi không phát triển.</span></span>, 
+                <span class="vocab b2" onclick="speak('untroubled')">untroubled<span class="tooltip"><b>Untroubled</b> (adj)<br>UK: /ʌnˈtrʌb.əld/<br>EN: Not feeling or showing any worry or anxiety.<br>VN: Không bị làm phiền, yên bình.</span></span> 
+                by any serious <span class="vocab b2" onclick="speak('intellectual')">intellectual<span class="tooltip"><b>Intellectual</b> (adj)<br>UK: /ˌɪn.təlˈek.tʃu.əl/<br>EN: Relating to the ability to think and understand.<br>VN: Thuộc trí tuệ.</span></span> debate or 
+                <span class="vocab b2" onclick="speak('controversy')">controversy<span class="tooltip"><b>Controversy</b> (n)<br>UK: /ˈkɒn.trə.vɜː.si/<br>EN: Public disagreement or debate.<br>VN: Sự tranh cãi.</span></span>.’ 
+                Now, the <span class="vocab b2" onclick="speak('landscape')">landscape<span class="tooltip"><b>Landscape</b> (n)<br>UK: /ˈlænd.skeɪp/ | US: /ˈlænd.skeɪp/<br>EN: A large area of countryside, or the general situation or context of a particular activity.<br>VN: Bối cảnh, cục diện.</span></span> is very different, with hotly debated topics such as school starting age.
+            </p>
+
+            <p>
+                ‘Somehow the importance of play has been lost in recent decades. It’s regarded as something 
+                <span class="vocab c1" onclick="speak('trivial')">trivial<span class="tooltip"><b>Trivial</b> (adj)<br>UK: /ˈtrɪv.i.əl/<br>EN: Having little value or importance.<br>VN: Tầm thường.</span></span>, 
+                or even as something negative that 
+                <span class="vocab b2" onclick="speak('contrasts')">contrasts<span class="tooltip"><b>contrast</b> (v)<br>UK: /kənˈtrɑːst/ | US: /kənˈtræst/<br>EN: To compare two things to show differences.<br>VN: Tương phản.</span></span> 
+                with “work”. Let’s not lose sight of its benefits, and the 
+                <span class="vocab b2" onclick="speak('fundamental')">fundamental<span class="tooltip"><b>Fundamental</b> (adj)<br>UK: /ˌfʌn.dəˈmen.təl/<br>EN: Forming a necessary base or core.<br>VN: Cơ bản, nền tảng.</span></span> 
+                <span class="vocab c1" onclick="speak('contributions')">contributions<span class="tooltip"><b>Contribution</b> (n)<br>UK: /ˌkɒn.trɪˈbjuː.ʃən/ | US: /ˌkɑːn.trɪˈbjuː.ʃən/<br>EN: A part played by something in bringing about a result or helping something to advance.<br>VN: Những đóng góp.</span></span> it makes to human achievements in the arts, sciences and technology. Let’s make sure children have a rich diet of play experiences.’
+            </p>
+        </div>
+
+        <hr>
+        <h3>Vocabulary Table (Click row to listen)</h3>
+        <table class="vocab-table">
+            <thead>
+                <tr><th>Word</th><th>IPA (UK/US)</th><th>English Meaning</th><th>Nghĩa Việt</th></tr>
+            </thead>
+            <tbody id="vocab-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="quiz-header">
+            Nguyễn Văn Thắng - FB: <a href="https://www.facebook.com/nvtielts/" target="_blank">https://www.facebook.com/nvtielts/</a>
+        </div>
+        <div class="quiz-scroll-area">
+            <h2>Academic Practice Quiz</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function speak(text) {
+        const cleanText = text.replace(/\s\([a-z]+\)/g, '');
+        const msg = new SpeechSynthesisUtterance(cleanText);
+        msg.lang = 'en-US';
+        msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    }
+
+    const wordsData = [
+        { w: "capacity (n)", ipa: "/kəˈpæs.ə.ti/", en: "The maximum amount that something can contain or produce.", vn: "Năng lực, khả năng" },
+        { w: "repercussion (n)", ipa: "/ˌriː.pəˈkʌʃ.ən/", en: "An unintended consequence occurring some time after an event.", vn: "Hệ lụy, hậu quả" },
+        { w: "abandon (v)", ipa: "/əˈbæn.dən/", en: "To cease to support or look after; to leave completely.", vn: "Từ bỏ, bỏ rơi" },
+        { w: "regulate (v)", ipa: "/ˈreɡ.jə.leɪt/", en: "To control or maintain the rate or speed of a process.", vn: "Điều chỉnh, kiểm soát" },
+        { w: "crucial (adj)", ipa: "/ˈkruː.ʃəl/", en: "Of great importance; decisive or critical.", vn: "Cốt yếu, quyết định" },
+        { w: "mindful (adj)", ipa: "/ˈmaɪnd.fəl/", en: "Conscious or aware of something.", vn: "Lưu tâm, chú ý" },
+        { w: "scarce (adj)", ipa: "/skeəs/", en: "Insufficient for the demand; rare.", vn: "Khan hiếm" },
+        { w: "perception (n)", ipa: "/pəˈsep.ʃən/", en: "The way in which something is regarded, understood, or interpreted.", vn: "Sự nhận thức" },
+        { w: "emphasis (n)", ipa: "/ˈem.fə.sɪs/", en: "Special importance, value, or prominence given to something.", vn: "Sự nhấn mạnh" },
+        { w: "policy (n)", ipa: "/ˈpɒl.ə.si/", en: "A course or principle of action adopted or proposed by an organization.", vn: "Chính sách" },
+        { w: "predict (v)", ipa: "/prɪˈdɪkt/", en: "Say or estimate that a specified thing will happen in the future.", vn: "Dự báo, đoán trước" },
+        { w: "investigate (v)", ipa: "/ɪnˈves.tɪ.ɡeɪt/", en: "Carry out a systematic or formal inquiry to discover and examine the facts.", vn: "Điều tra, nghiên cứu" },
+        { w: "observe (v)", ipa: "/əbˈzɜːv/", en: "Notice or perceive and register it as being significant.", vn: "Quan sát, theo dõi" },
+        { w: "disorder (n)", ipa: "/dɪˈsɔː.dər/", en: "A state of confusion; an illness or medical condition.", vn: "Sự rối loạn" },
+        { w: "diagnose (v)", ipa: "/ˌdaɪ.əɡˈnəʊz/", en: "Identify the nature of an illness or other problem by examination.", vn: "Chẩn đoán" },
+        { w: "diagnosis (n)", ipa: "/ˌdaɪ.əɡˈnəʊ.sɪs/", en: "The identification of the nature of an illness or other problem.", vn: "Sự chẩn đoán" },
+        { w: "implication (n)", ipa: "/ˌɪm.plɪˈkeɪ.ʃən/", en: "The conclusion that can be drawn from something although it is not explicitly stated.", vn: "Hệ quả, ngụ ý" },
+        { w: "toddler (n)", ipa: "/ˈtɒd.lər/", en: "A young child who is just beginning to walk.", vn: "Trẻ tập đi" },
+        { w: "facilitate (v)", ipa: "/fəˈsɪl.ɪ.teɪt/", en: "Make an action or process easy or easier.", vn: "Tạo điều kiện" },
+        { w: "trivial (adj)", ipa: "/ˈtrɪv.i.əl/", en: "Of little value or importance.", vn: "Tầm thường, không quan trọng" },
+        { w: "contrast (v)", ipa: "/kənˈtrɑːst/", en: "To compare in such a way as to emphasize differences.", vn: "Tương phản" },
+        { w: "fundamental (adj)", ipa: "/ˌfʌn.dəˈmen.təl/", en: "Forming a necessary base or core; of central importance.", vn: "Cơ bản, nền tảng" },
+        { w: "impact (n)", ipa: "/ˈɪm.pækt/", en: "A powerful effect that something has on a situation or person.", vn: "Tác động, ảnh hưởng" }
+    ];
+
+    const tableBody = document.getElementById('vocab-body');
+    wordsData.forEach(item => {
+        const row = document.createElement('tr');
+        row.className = 'clickable-row';
+        row.onclick = () => speak(item.w);
+        row.innerHTML = `
+            <td><b>${item.w}</b></td>
+            <td><code style="background:#eee;padding:2px 4px;border-radius:3px">${item.ipa}</code></td>
+            <td>${item.en}</td>
+            <td>${item.vn}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+
+    const questions = [
+        { q: "1. The ______ of the new legislation could be far-reaching, affecting both the economy and social welfare.", options: ["implications", "toddlers", "disorders", "policies"], correct: 0, exp: "'Implications' refers to the possible future effects or results.", vnExp: "Hệ quả/Tác động (implications).", syn: "consequences, ramifications, effects" },
+        { q: "2. Environmentalists warn that clean water is becoming increasingly ______ in many parts of the developing world.", options: ["trivial", "scarce", "fundamental", "crucial"], correct: 1, exp: "'Scarce' means insufficient for the demand; rare.", vnExp: "Khan hiếm (scarce).", syn: "rare, limited, sparse, insufficient" },
+        { q: "3. The study aims to ______ the correlation between early childhood play and later cognitive development.", options: ["abandon", "investigate", "contrast", "diagnose"], correct: 1, exp: "'Investigate' means to carry out a systematic or formal inquiry.", vnExp: "Nghiên cứu/Điều tra (investigate).", syn: "examine, explore, analyze, research" },
+        { q: "4. Rapid urbanization has led many families to ______ traditional rural lifestyles in favor of city living.", options: ["regulate", "abandon", "facilitate", "observe"], correct: 1, exp: "'Abandon' means to cease to support or leave completely.", vnExp: "Từ bỏ (abandon).", syn: "desert, leave, discard, forsake" },
+        { q: "5. It is ______ for the government to implement stricter environmental regulations to combat climate change.", options: ["trivial", "mindful", "crucial", "fundamental"], correct: 2, exp: "'Crucial' means of great importance; decisive.", vnExp: "Cốt yếu/Quan trọng (crucial).", syn: "critical, essential, vital, pivotal" },
+        { q: "6. Educators must be ______ of the diverse learning needs within a single classroom.", options: ["mindful", "scarce", "trivial", "spontaneous"], correct: 0, exp: "'Mindful' means conscious or aware of something.", vnExp: "Lưu tâm (mindful).", syn: "aware, conscious, attentive, heedful" },
+        { q: "7. The ______ of neurodevelopmental conditions like autism requires specialists.", options: ["perception", "diagnosis", "policy", "emphasis"], correct: 1, exp: "'Diagnosis' is the identification of an illness.", vnExp: "Sự chẩn đoán (diagnosis).", syn: "identification, determination, assessment" },
+        { q: "8. Peer interaction is ______ to the social development of a ______.", options: ["fundamental / toddler", "trivial / policy", "scarce / repercussion", "mindful / disorder"], correct: 0, exp: "'Fundamental' (core) and 'toddler' (young child).", vnExp: "Cơ bản (fundamental) & Trẻ tập đi (toddler).", syn: "F: basic, core, essential; T: infant, youngster" },
+        { q: "9. The central bank attempted to ______ the inflation rate by adjusting interest rates.", options: ["facilitate", "regulate", "predict", "contrast"], correct: 1, exp: "'Regulate' means to control or maintain a process.", vnExp: "Điều chỉnh/Kiểm soát (regulate).", syn: "control, adjust, manage, monitor" },
+        { q: "10. Public ______ of the health risks has shifted dramatically.", options: ["capacity", "perception", "implication", "diagnosis"], correct: 1, exp: "'Perception' is the way something is regarded/understood.", vnExp: "Sự nhận thức (perception).", syn: "view, insight, impression, awareness" },
+        { q: "11. The institution placed a heavy ______ on research and development.", options: ["emphasis", "disorder", "contrast", "policy"], correct: 0, exp: "'Emphasis' is special importance given to something.", vnExp: "Sự nhấn mạnh (emphasis).", syn: "stress, priority, importance, weight" },
+        { q: "12. Economists ______ that the global economy will experience stagnation.", options: ["diagnose", "predict", "facilitate", "observe"], correct: 1, exp: "'Predict' means to estimate a future event.", vnExp: "Dự báo (predict).", syn: "forecast, foresee, anticipate, project" },
+        { q: "13. The patient was found to have a rare genetic ______.", options: ["policy", "perception", "disorder", "capacity"], correct: 2, exp: "'Disorder' refers to an illness or medical condition.", vnExp: "Sự rối loạn (disorder).", syn: "condition, illness, disease, ailment" },
+        { q: "14. A well-defined ______ is necessary to address cybersecurity.", options: ["contrast", "policy", "toddler", "repercussion"], correct: 1, exp: "'Policy' is a principle or plan of action.", vnExp: "Chính sách (policy).", syn: "strategy, plan, code, guideline" },
+        { q: "15. Modern technology can ______ communication across vast distances.", options: ["facilitate", "abandon", "regulate", "investigate"], correct: 0, exp: "'Facilitate' means making a process easier.", vnExp: "Tạo điều kiện (facilitate).", syn: "ease, simplify, assist, promote" },
+        { q: "16. Although the issue may seem ______ at first, it has long-term consequences.", options: ["fundamental", "crucial", "trivial", "mindful"], correct: 2, exp: "'Trivial' means of little value or importance.", vnExp: "Tầm thường (trivial).", syn: "minor, insignificant, slight, petty" },
+        { q: "17. The artist chose to ______ the vibrant colors with the muted tones.", options: ["contrast", "observe", "predict", "diagnose"], correct: 0, exp: "'Contrast' means to compare to show differences.", vnExp: "Tương phản (contrast).", syn: "differentiate, distinguish, oppose" },
+        { q: "18. Any delay could have a severe ______ on the production schedule.", options: ["repercussion", "capacity", "implication", "emphasis"], correct: 0, exp: "'Repercussion' is an unintended consequence.", vnExp: "Hệ lụy (repercussion).", syn: "consequence, aftermath, result" },
+        { q: "19. The human brain has a remarkable ______ for learning.", options: ["diagnosis", "capacity", "disorder", "policy"], correct: 1, exp: "'Capacity' is the ability to produce or contain.", vnExp: "Năng lực/Khả năng (capacity).", syn: "ability, potential, capability, power" },
+        { q: "20. Specialists use screening tools to ______ learning disabilities.", options: ["diagnose", "facilitate", "abandon", "contrast"], correct: 0, exp: "'Diagnose' means identify a problem by examination.", vnExp: "Chẩn đoán (diagnose).", syn: "identify, detect, pinpoint" },
+        { q: "21. Researchers must ______ participants in a controlled environment.", options: ["predict", "observe", "regulate", "facilitate"], correct: 1, exp: "'Observe' means to watch carefully.", vnExp: "Quan sát (observe).", syn: "monitor, watch, study, witness" },
+        { q: "22. Mastery of basic arithmetic is ______ for advanced mathematics.", options: ["trivial", "scarce", "fundamental", "spontaneous"], correct: 2, exp: "'Fundamental' means forming a necessary base.", vnExp: "Cơ bản/Nền tảng (fundamental).", syn: "basic, primary, elemental, foundational" },
+        { q: "23. Analyzing data helps researchers ______ potential shifts.", options: ["contrast", "predict", "regulate", "abandon"], correct: 1, exp: "'Predict' is to forecast future trends.", vnExp: "Dự báo (predict).", syn: "forecast, foresee, expect" },
+        { q: "24. Failure to follow safety protocols could result in a ______.", options: ["policy", "repercussion", "toddler", "capacity"], correct: 1, exp: "'Repercussion' refers to negative unintended results.", vnExp: "Hệ lụy/Hậu quả (repercussion).", syn: "consequence, fallout, effect" },
+        { q: "25. To ______ better learning outcomes, the school renovated laboratories.", options: ["facilitate", "abandon", "regulate", "diagnose"], correct: 0, exp: "'Facilitate' means making a process easier.", vnExp: "Tạo điều kiện (facilitate).", syn: "aid, assist, help, expedite" },
+        { q: "26. The ______ of environmental change are often ignored.", options: ["implications", "toddlers", "disorders", "diagnoses"], correct: 0, exp: "'Implications' are possible future effects.", vnExp: "Hệ quả (implications).", syn: "ramifications, consequences, results" },
+        { q: "27. It is essential to ______ different theories in academic writing.", options: ["contrast", "abandon", "regular", "observe"], correct: 0, exp: "'Contrast' highlights differences between things.", vnExp: "So sánh tương phản (contrast).", syn: "compare, differentiate, distinguish" },
+        { q: "28. The ______ of the new urban development plan was green spaces.", options: ["implication", "policy", "emphasis", "capacity"], correct: 1, exp: "'Policy' refers to a strategic plan.", vnExp: "Chính sách (policy).", syn: "strategy, plan, scheme" },
+        { q: "29. Early childhood is a ______ stage for cognitive ______.", options: ["fundamental / capacity", "trivial / disorder", "scarce / policy", "mindful / emphasis"], correct: 0, exp: "'Fundamental' (core) and 'capacity' (ability).", vnExp: "Giai đoạn nền tảng (fundamental) & Khả năng (capacity).", syn: "F: basic, essential; C: ability, skill" },
+        { q: "30. The scientist's ______ was based on years of analysis.", options: ["diagnosis", "prediction", "perception", "repercussion"], correct: 1, exp: "'Prediction' is the logical forecast from data.", vnExp: "Dự báo (prediction).", syn: "forecast, prognosis, projection" }
+    ];
+
+    function loadQuiz() {
+        const container = document.getElementById('quiz-container');
+        questions.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `<p><b>Q${idx+1}:</b> ${item.q}</p>`;
+            item.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    const buttons = card.querySelectorAll('.option-btn');
+                    buttons.forEach(b => b.disabled = true);
+                    const exp = card.querySelector('.explanation');
+                    let content = "";
+                    if(optIdx === item.correct) {
+                        btn.classList.add('correct');
+                        content = `<b>Chính xác!</b><br><i>👉 Nghĩa: ${item.vnExp}</i><br>${item.exp}`;
+                    } else {
+                        btn.classList.add('wrong');
+                        buttons[item.correct].classList.add('correct');
+                        content = `<b>Sai rồi.</b> Đáp án đúng là: <b>${item.options[item.correct]}</b>.<br><i>👉 Nghĩa: ${item.vnExp}</i><br>${item.exp}`;
+                    }
+                    content += `<br><span class="synonym-tag">Synonyms:</span> ${item.syn}`;
+                    exp.innerHTML = content;
+                    exp.className = (optIdx === item.correct) ? "explanation correct" : "explanation wrong";
+                    exp.style.display = "block";
+                };
+                card.appendChild(btn);
+            });
+            const expDiv = document.createElement('div');
+            expDiv.className = 'explanation';
+            card.appendChild(expDiv);
+            container.appendChild(card);
+        });
+    }
+
+    window.onload = loadQuiz;
+</script>
+</body>
+</html>
